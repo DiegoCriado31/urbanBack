@@ -13,7 +13,7 @@ import java.util.Date;
 public class JwtUtil {
 
 
-    private static final String SECRET = "UrbanStyleSecretKeySuperSeguraParaJwt2026!";
+    private static final String SECRET = System.getenv().getOrDefault("JWT_SECRET", "clave-solo-para-desarrollo-local-123456");
     private static final long EXPIRATION_MS = 1000 * 60 * 60 * 10; // 10 horas
 
     private Key getSigningKey() {
